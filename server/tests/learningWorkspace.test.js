@@ -71,7 +71,13 @@ const setupExchange = async (status = 'accepted') => {
 
   const exchange = await createRequest(sender, recipient, offered, requested)
 
-  if (status !== 'pending') {
+  if (status === 'cancelled') {
+    const cancelled = await request(app)
+      .patch(`/api/exchange-requests/${exchange.id}/cancel`)
+      .set(auth(sender.token))
+      .send({})
+    assert.equal(cancelled.status, 200, JSON.stringify(cancelled.body))
+  } else if (status !== 'pending') {
     const action = status === 'rejected' ? 'reject' : 'accept'
     const response = await request(app)
       .patch(`/api/exchange-requests/${exchange.id}/${action}`)
@@ -79,13 +85,6 @@ const setupExchange = async (status = 'accepted') => {
       .send({})
     assert.equal(response.status, 200, JSON.stringify(response.body))
 
-    if (status === 'cancelled') {
-      const cancelled = await request(app)
-        .patch(`/api/exchange-requests/${exchange.id}/cancel`)
-        .set(auth(sender.token))
-        .send({})
-      assert.equal(cancelled.status, 409)
-    }
     if (status === 'completed') {
       const completed = await request(app)
         .patch(`/api/exchange-requests/${exchange.id}/complete`)
