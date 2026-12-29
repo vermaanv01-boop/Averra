@@ -283,7 +283,7 @@ const listForUser = async (userId, { page, limit }) => {
   }
 }
 
-const updateWorkspace = async (userId, workspaceId, payload) => {
+const loadMutableWorkspace = async (userId, workspaceId) => {
   const workspace = await LearningWorkspace.findById(workspaceId)
 
   if (!workspace) {
@@ -293,6 +293,12 @@ const updateWorkspace = async (userId, workspaceId, payload) => {
   assertWorkspaceParticipant(workspace, userId)
   const exchange = await ExchangeRequest.findById(workspace.exchangeRequest).select('status').lean()
   assertWritableStatus(exchange?.status)
+
+  return workspace
+}
+
+const updateWorkspace = async (userId, workspaceId, payload) => {
+  const workspace = await loadMutableWorkspace(userId, workspaceId)
 
   if ('title' in payload) workspace.title = payload.title
   if ('description' in payload) workspace.description = payload.description
