@@ -333,8 +333,12 @@ const updateObjective = async (userId, workspaceId, objectiveId, payload) => {
   if ('description' in payload) objective.description = payload.description
   if ('targetDate' in payload) objective.targetDate = payload.targetDate
   if ('status' in payload) {
+    if (payload.status === 'completed' && objective.status !== 'completed') {
+      objective.completedAt = new Date()
+    } else if (payload.status !== 'completed') {
+      objective.completedAt = null
+    }
     objective.status = payload.status
-    objective.completedAt = payload.status === 'completed' ? new Date() : null
   }
   await workspace.save()
 
