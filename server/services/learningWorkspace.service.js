@@ -460,7 +460,6 @@ const reorderMilestones = async (userId, workspaceId, milestoneIds) => {
 
 module.exports = {
   ensureWorkspaceForRequest,
-  createForExchange,
   getForExchange,
   getByIdForUser,
   listForUser,
