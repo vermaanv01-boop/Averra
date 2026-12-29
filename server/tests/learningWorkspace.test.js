@@ -653,8 +653,7 @@ describe('Exchange states and validation boundaries', () => {
   })
 
   it('keeps completed exchange workspaces readable but read-only', async () => {
-    const { sender, recipient, exchange, workspace: initial } = await acceptedExchange()
-    const workspaceId = initial.id
+    const { sender, recipient, exchange, workspace } = await acceptedExchange()
 
     const objective = await request(app)
       .post(`/api/learning-workspaces/${workspace.id}/objectives`)
