@@ -256,7 +256,7 @@ describe('Learning workspace authorization', () => {
     const endpoints = [
       { method: 'get', path: `/api/learning-workspaces/${workspace.id}` },
       { method: 'get', path: `/api/learning-workspaces/exchange/${exchange.id}` },
-      { method: 'get', path: '/api/learning-workspaces' },
+      { method: 'get', path: '/api/learning-workspaces', expected: 200 },
       { method: 'post', path: '/api/learning-workspaces', body: { exchangeRequestId: exchange.id } },
       { method: 'patch', path: `/api/learning-workspaces/${workspace.id}`, body: { title: 'Hijack' } },
       {
