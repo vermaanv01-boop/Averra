@@ -299,7 +299,11 @@ describe('Learning workspace authorization', () => {
         [endpoint.method](endpoint.path)
         .set(auth(outsider.token))
         .send(endpoint.body || {})
-      assert.equal(response.status, 404, `${endpoint.method} ${endpoint.path}: ${JSON.stringify(response.body)}`)
+      assert.equal(
+        response.status,
+        endpoint.expected ?? 404,
+        `${endpoint.method} ${endpoint.path}: ${JSON.stringify(response.body)}`
+      )
     }
 
     const ownWorkspace = await request(app)
