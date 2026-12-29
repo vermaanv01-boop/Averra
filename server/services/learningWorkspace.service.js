@@ -450,15 +450,7 @@ const deleteMilestone = async (userId, workspaceId, milestoneId) => {
 }
 
 const reorderMilestones = async (userId, workspaceId, milestoneIds) => {
-  const workspace = await LearningWorkspace.findById(workspaceId)
-
-  if (!workspace) {
-    throw new AppError('Learning workspace not found', 404)
-  }
-
-  assertWorkspaceParticipant(workspace, userId)
-  const exchange = await ExchangeRequest.findById(workspace.exchangeRequest).select('status').lean()
-  assertWritableStatus(exchange?.status)
+  const workspace = await loadMutableWorkspace(userId, workspaceId)
 
   const existingIds = workspace.milestones.map(idOf)
   const uniqueIds = new Set(milestoneIds)
