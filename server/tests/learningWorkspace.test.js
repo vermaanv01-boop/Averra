@@ -19,12 +19,14 @@ let LearningWorkspace
 let Conversation
 
 const auth = (token) => ({ Authorization: `Bearer ${token}` })
+let userSequence = 0
 
 const registerUser = async (suffix) => {
+  const unique = `${suffix}${++userSequence}`
   const payload = {
-    name: `Test User ${suffix}`,
-    username: `user${suffix}`,
-    email: `user${suffix}@example.test`,
+    name: `Test User ${unique}`,
+    username: `user${unique}`,
+    email: `user${unique}@example.test`,
     password: 'Password1'
   }
   const response = await request(app).post('/api/auth/register').send(payload)
