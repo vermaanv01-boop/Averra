@@ -172,7 +172,7 @@ describe('Learning workspace creation and retrieval', () => {
     })
 
     const byId = await request(app)
-      .get(`/api/learning-workspaces/${workspace.id}`)
+      .get(`/api/learning-workspaces/${workspaceId}`)
       .set(auth(sender.token))
     assert.equal(byId.status, 200)
     assert.equal(byId.body.data.workspace.id, workspace.id)
@@ -213,7 +213,7 @@ describe('Learning workspace creation and retrieval', () => {
     const { sender, workspace } = await acceptedExchange()
 
     const updated = await request(app)
-      .patch(`/api/learning-workspaces/${workspace.id}`)
+      .patch(`/api/learning-workspaces/${workspaceId}`)
       .set(auth(sender.token))
       .send({ title: 'React and Italian Plan', description: 'Weekly practice goals' })
     assert.equal(updated.status, 200, JSON.stringify(updated.body))
@@ -221,13 +221,13 @@ describe('Learning workspace creation and retrieval', () => {
     assert.equal(updated.body.data.workspace.description, 'Weekly practice goals')
 
     const empty = await request(app)
-      .patch(`/api/learning-workspaces/${workspace.id}`)
+      .patch(`/api/learning-workspaces/${workspaceId}`)
       .set(auth(sender.token))
       .send({})
     assert.equal(empty.status, 400)
 
     const invalid = await request(app)
-      .patch(`/api/learning-workspaces/${workspace.id}`)
+      .patch(`/api/learning-workspaces/${workspaceId}`)
       .set(auth(sender.token))
       .send({ title: 'A', unknownField: true })
     assert.equal(invalid.status, 400)
@@ -250,15 +250,15 @@ describe('Learning workspace authorization', () => {
     const objectiveId = new mongoose.Types.ObjectId().toString()
     const milestoneId = new mongoose.Types.ObjectId().toString()
 
-    const unauthenticated = await request(app).get(`/api/learning-workspaces/${workspace.id}`)
+    const unauthenticated = await request(app).get(`/api/learning-workspaces/${workspaceId}`)
     assert.equal(unauthenticated.status, 401)
 
     const endpoints = [
-      { method: 'get', path: `/api/learning-workspaces/${workspace.id}` },
+      { method: 'get', path: `/api/learning-workspaces/${workspaceId}` },
       { method: 'get', path: `/api/learning-workspaces/exchange/${exchange.id}` },
       { method: 'get', path: '/api/learning-workspaces', expected: 200 },
       { method: 'post', path: '/api/learning-workspaces', body: { exchangeRequestId: exchange.id } },
-      { method: 'patch', path: `/api/learning-workspaces/${workspace.id}`, body: { title: 'Hijack' } },
+      { method: 'patch', path: `/api/learning-workspaces/${workspaceId}`, body: { title: 'Hijack' } },
       {
         method: 'post',
         path: `/api/learning-workspaces/${workspace.id}/objectives`,
@@ -307,7 +307,7 @@ describe('Learning workspace authorization', () => {
     }
 
     const ownWorkspace = await request(app)
-      .get(`/api/learning-workspaces/${workspace.id}`)
+      .get(`/api/learning-workspaces/${workspaceId}`)
       .set(auth(sender.token))
     assert.equal(ownWorkspace.status, 200)
   })
@@ -689,7 +689,7 @@ describe('Exchange states and validation boundaries', () => {
     const blocked = [
       {
         method: 'patch',
-        path: `/api/learning-workspaces/${workspace.id}`,
+        path: `/api/learning-workspaces/${workspaceId}`,
         body: { title: 'New title' }
       },
       {
