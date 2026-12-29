@@ -416,8 +416,12 @@ const updateMilestone = async (userId, workspaceId, milestoneId, payload) => {
   if ('description' in payload) milestone.description = payload.description
   if ('targetDate' in payload) milestone.targetDate = payload.targetDate
   if ('completed' in payload) {
+    if (payload.completed && !milestone.completed) {
+      milestone.completedAt = new Date()
+    } else if (!payload.completed) {
+      milestone.completedAt = null
+    }
     milestone.completed = payload.completed
-    milestone.completedAt = payload.completed ? new Date() : null
   }
   await workspace.save()
 
