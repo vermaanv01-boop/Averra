@@ -653,27 +653,38 @@ describe('Exchange states and validation boundaries', () => {
   })
 
   it('keeps completed exchange workspaces readable but read-only', async () => {
-    const { sender, recipient, exchange } = await setupExchange('completed')
+    const { sender, recipient, exchange, workspace: initial } = await acceptedExchange()
+    const workspaceId = initial.id
+
+    const objective = await request(app)
+      .post(`/api/learning-workspaces/${workspaceId}/objectives`)
+      .set(auth(sender.token))
+      .send({ title: 'Completed objective', status: 'completed' })
+    assert.equal(objective.status, 200)
+    const objectiveId = objective.body.data.workspace.objectives[0].id
+
+    const milestone = await request(app)
+      .post(`/api/learning-workspaces/${workspaceId}/milestones`)
+      .set(auth(sender.token))
+      .send({ title: 'Completed milestone', completed: true })
+    assert.equal(milestone.status, 200)
+    const milestoneId = milestone.body.data.workspace.milestones[0].id
+
+    const completed = await request(app)
+      .patch(`/api/exchange-requests/${exchange.id}/complete`)
+      .set(auth(sender.token))
+      .send({})
+    assert.equal(completed.status, 200, JSON.stringify(completed.body))
+
     const workspaceResponse = await request(app)
       .get(`/api/learning-workspaces/exchange/${exchange.id}`)
       .set(auth(sender.token))
     assert.equal(workspaceResponse.status, 200, JSON.stringify(workspaceResponse.body))
     const workspace = workspaceResponse.body.data.workspace
     assert.equal(workspace.exchangeRequest.status, 'completed')
-
-    const objective = await request(app)
-      .post(`/api/learning-workspaces/${workspace.id}/objectives`)
-      .set(auth(sender.token))
-      .send({ title: 'Completed objective' })
-    assert.equal(objective.status, 200)
-    const objectiveId = objective.body.data.workspace.objectives[0].id
-
-    const milestone = await request(app)
-      .post(`/api/learning-workspaces/${workspace.id}/milestones`)
-      .set(auth(sender.token))
-      .send({ title: 'Completed milestone' })
-    assert.equal(milestone.status, 200)
-    const milestoneId = milestone.body.data.workspace.milestones[0].id
+    assert.equal(workspace.objectives.length, 1)
+    assert.equal(workspace.milestones.length, 1)
+    assert.equal(workspace.progress.percent, 100)
 
     const blocked = [
       {
