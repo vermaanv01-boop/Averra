@@ -172,7 +172,7 @@ describe('Learning workspace creation and retrieval', () => {
     })
 
     const byId = await request(app)
-      .get(`/api/learning-workspaces/${workspaceId}`)
+      .get(`/api/learning-workspaces/${workspace.id}`)
       .set(auth(sender.token))
     assert.equal(byId.status, 200)
     assert.equal(byId.body.data.workspace.id, workspace.id)
@@ -213,7 +213,7 @@ describe('Learning workspace creation and retrieval', () => {
     const { sender, workspace } = await acceptedExchange()
 
     const updated = await request(app)
-      .patch(`/api/learning-workspaces/${workspaceId}`)
+      .patch(`/api/learning-workspaces/${workspace.id}`)
       .set(auth(sender.token))
       .send({ title: 'React and Italian Plan', description: 'Weekly practice goals' })
     assert.equal(updated.status, 200, JSON.stringify(updated.body))
@@ -221,13 +221,13 @@ describe('Learning workspace creation and retrieval', () => {
     assert.equal(updated.body.data.workspace.description, 'Weekly practice goals')
 
     const empty = await request(app)
-      .patch(`/api/learning-workspaces/${workspaceId}`)
+      .patch(`/api/learning-workspaces/${workspace.id}`)
       .set(auth(sender.token))
       .send({})
     assert.equal(empty.status, 400)
 
     const invalid = await request(app)
-      .patch(`/api/learning-workspaces/${workspaceId}`)
+      .patch(`/api/learning-workspaces/${workspace.id}`)
       .set(auth(sender.token))
       .send({ title: 'A', unknownField: true })
     assert.equal(invalid.status, 400)
@@ -250,46 +250,46 @@ describe('Learning workspace authorization', () => {
     const objectiveId = new mongoose.Types.ObjectId().toString()
     const milestoneId = new mongoose.Types.ObjectId().toString()
 
-    const unauthenticated = await request(app).get(`/api/learning-workspaces/${workspaceId}`)
+    const unauthenticated = await request(app).get(`/api/learning-workspaces/${workspace.id}`)
     assert.equal(unauthenticated.status, 401)
 
     const endpoints = [
-      { method: 'get', path: `/api/learning-workspaces/${workspaceId}` },
+      { method: 'get', path: `/api/learning-workspaces/${workspace.id}` },
       { method: 'get', path: `/api/learning-workspaces/exchange/${exchange.id}` },
       { method: 'get', path: '/api/learning-workspaces', expected: 200 },
       { method: 'post', path: '/api/learning-workspaces', body: { exchangeRequestId: exchange.id } },
-      { method: 'patch', path: `/api/learning-workspaces/${workspaceId}`, body: { title: 'Hijack' } },
+      { method: 'patch', path: `/api/learning-workspaces/${workspace.id}`, body: { title: 'Hijack' } },
       {
         method: 'post',
-        path: `/api/learning-workspaces/${workspaceId}/objectives`,
+        path: `/api/learning-workspaces/${workspace.id}/objectives`,
         body: { title: 'Hijack objective' }
       },
       {
         method: 'patch',
-        path: `/api/learning-workspaces/${workspaceId}/objectives/${objectiveId}`,
+        path: `/api/learning-workspaces/${workspace.id}/objectives/${objectiveId}`,
         body: { status: 'completed' }
       },
       {
         method: 'delete',
-        path: `/api/learning-workspaces/${workspaceId}/objectives/${objectiveId}`
+        path: `/api/learning-workspaces/${workspace.id}/objectives/${objectiveId}`
       },
       {
         method: 'post',
-        path: `/api/learning-workspaces/${workspaceId}/milestones`,
+        path: `/api/learning-workspaces/${workspace.id}/milestones`,
         body: { title: 'Hijack milestone' }
       },
       {
         method: 'patch',
-        path: `/api/learning-workspaces/${workspaceId}/milestones/${milestoneId}`,
+        path: `/api/learning-workspaces/${workspace.id}/milestones/${milestoneId}`,
         body: { completed: true }
       },
       {
         method: 'delete',
-        path: `/api/learning-workspaces/${workspaceId}/milestones/${milestoneId}`
+        path: `/api/learning-workspaces/${workspace.id}/milestones/${milestoneId}`
       },
       {
         method: 'patch',
-        path: `/api/learning-workspaces/${workspaceId}/milestones/reorder`,
+        path: `/api/learning-workspaces/${workspace.id}/milestones/reorder`,
         body: { milestoneIds: [milestoneId] }
       }
     ]
@@ -307,7 +307,7 @@ describe('Learning workspace authorization', () => {
     }
 
     const ownWorkspace = await request(app)
-      .get(`/api/learning-workspaces/${workspaceId}`)
+      .get(`/api/learning-workspaces/${workspace.id}`)
       .set(auth(sender.token))
     assert.equal(ownWorkspace.status, 200)
   })
@@ -316,25 +316,25 @@ describe('Learning workspace authorization', () => {
     const { sender, recipient, outsider, workspace } = await acceptedExchange()
 
     const createdObjective = await request(app)
-      .post(`/api/learning-workspaces/${workspaceId}/objectives`)
+      .post(`/api/learning-workspaces/${workspace.id}/objectives`)
       .set(auth(sender.token))
       .send({ title: 'Learn Italian greetings' })
     assert.equal(createdObjective.status, 200, JSON.stringify(createdObjective.body))
     const objectiveId = createdObjective.body.data.workspace.objectives[0].id
 
     const foreignObjectiveUpdate = await request(app)
-      .patch(`/api/learning-workspaces/${workspaceId}/objectives/${objectiveId}`)
+      .patch(`/api/learning-workspaces/${workspace.id}/objectives/${objectiveId}`)
       .set(auth(recipient.token))
       .send({ status: 'completed' })
     assert.equal(foreignObjectiveUpdate.status, 403)
 
     const foreignObjectiveDelete = await request(app)
-      .delete(`/api/learning-workspaces/${workspaceId}/objectives/${objectiveId}`)
+      .delete(`/api/learning-workspaces/${workspace.id}/objectives/${objectiveId}`)
       .set(auth(recipient.token))
     assert.equal(foreignObjectiveDelete.status, 403)
 
     const createdMilestone = await request(app)
-      .post(`/api/learning-workspaces/${workspaceId}/milestones`)
+      .post(`/api/learning-workspaces/${workspace.id}/milestones`)
       .set(auth(sender.token))
       .send({ title: 'First conversation', participantId: recipient.user.id })
     assert.equal(createdMilestone.status, 200, JSON.stringify(createdMilestone.body))
@@ -342,18 +342,18 @@ describe('Learning workspace authorization', () => {
     assert.equal(milestone.participant.id, recipient.user.id)
 
     const foreignMilestoneUpdate = await request(app)
-      .patch(`/api/learning-workspaces/${workspaceId}/milestones/${milestone.id}`)
+      .patch(`/api/learning-workspaces/${workspace.id}/milestones/${milestone.id}`)
       .set(auth(sender.token))
       .send({ completed: true })
     assert.equal(foreignMilestoneUpdate.status, 403)
 
     const foreignMilestoneDelete = await request(app)
-      .delete(`/api/learning-workspaces/${workspaceId}/milestones/${milestone.id}`)
+      .delete(`/api/learning-workspaces/${workspace.id}/milestones/${milestone.id}`)
       .set(auth(sender.token))
     assert.equal(foreignMilestoneDelete.status, 403)
 
     const completedByOwner = await request(app)
-      .patch(`/api/learning-workspaces/${workspaceId}/milestones/${milestone.id}`)
+      .patch(`/api/learning-workspaces/${workspace.id}/milestones/${milestone.id}`)
       .set(auth(recipient.token))
       .send({ completed: true })
     assert.equal(completedByOwner.status, 200)
@@ -361,7 +361,7 @@ describe('Learning workspace authorization', () => {
     assert.ok(completedByOwner.body.data.workspace.milestones[0].completedAt)
 
     const outsiderMilestone = await request(app)
-      .post(`/api/learning-workspaces/${workspaceId}/milestones`)
+      .post(`/api/learning-workspaces/${workspace.id}/milestones`)
       .set(auth(sender.token))
       .send({ title: 'Assigned to outsider', participantId: outsider.user.id })
     assert.equal(outsiderMilestone.status, 400)
@@ -371,7 +371,7 @@ describe('Learning workspace authorization', () => {
 describe('Learning objectives', () => {
   it('supports full CRUD, status tracking, target dates and accurate progress', async () => {
     const { sender, recipient, workspace } = await acceptedExchange()
-    const base = `/api/learning-workspaces/${workspaceId}/objectives`
+    const base = `/api/learning-workspaces/${workspace.id}/objectives`
 
     const first = await request(app)
       .post(base)
@@ -452,7 +452,7 @@ describe('Learning objectives', () => {
 
   it('rejects invalid objective input', async () => {
     const { sender, workspace } = await acceptedExchange()
-    const base = `/api/learning-workspaces/${workspaceId}/objectives`
+    const base = `/api/learning-workspaces/${workspace.id}/objectives`
 
     const invalidStatus = await request(app)
       .post(base)
@@ -483,7 +483,7 @@ describe('Learning objectives', () => {
 describe('Learning roadmap milestones', () => {
   it('creates, edits, reorders and deletes milestones with accurate progress', async () => {
     const { sender, recipient, workspace } = await acceptedExchange()
-    const base = `/api/learning-workspaces/${workspaceId}/milestones`
+    const base = `/api/learning-workspaces/${workspace.id}/milestones`
 
     const first = await request(app)
       .post(base)
@@ -589,13 +589,13 @@ describe('Learning roadmap milestones', () => {
   it('computes combined workspace progress from objectives and milestones', async () => {
     const { sender, workspace } = await acceptedExchange()
     const objectiveResponse = await request(app)
-      .post(`/api/learning-workspaces/${workspaceId}/objectives`)
+      .post(`/api/learning-workspaces/${workspace.id}/objectives`)
       .set(auth(sender.token))
       .send({ title: 'Objective one', status: 'completed' })
     assert.equal(objectiveResponse.status, 200)
 
     const milestoneResponse = await request(app)
-      .post(`/api/learning-workspaces/${workspaceId}/milestones`)
+      .post(`/api/learning-workspaces/${workspace.id}/milestones`)
       .set(auth(sender.token))
       .send({ title: 'Milestone one' })
     assert.equal(milestoneResponse.status, 200)
@@ -609,7 +609,7 @@ describe('Learning roadmap milestones', () => {
 
   it('rejects invalid milestone input', async () => {
     const { sender, workspace } = await acceptedExchange()
-    const base = `/api/learning-workspaces/${workspaceId}/milestones`
+    const base = `/api/learning-workspaces/${workspace.id}/milestones`
 
     const invalidDate = await request(app)
       .post(base)
@@ -657,14 +657,14 @@ describe('Exchange states and validation boundaries', () => {
     const workspaceId = initial.id
 
     const objective = await request(app)
-      .post(`/api/learning-workspaces/${workspaceId}/objectives`)
+      .post(`/api/learning-workspaces/${workspace.id}/objectives`)
       .set(auth(sender.token))
       .send({ title: 'Completed objective', status: 'completed' })
     assert.equal(objective.status, 200)
     const objectiveId = objective.body.data.workspace.objectives[0].id
 
     const milestone = await request(app)
-      .post(`/api/learning-workspaces/${workspaceId}/milestones`)
+      .post(`/api/learning-workspaces/${workspace.id}/milestones`)
       .set(auth(sender.token))
       .send({ title: 'Completed milestone', completed: true })
     assert.equal(milestone.status, 200)
@@ -689,40 +689,40 @@ describe('Exchange states and validation boundaries', () => {
     const blocked = [
       {
         method: 'patch',
-        path: `/api/learning-workspaces/${workspaceId}`,
+        path: `/api/learning-workspaces/${workspace.id}`,
         body: { title: 'New title' }
       },
       {
         method: 'post',
-        path: `/api/learning-workspaces/${workspaceId}/objectives`,
+        path: `/api/learning-workspaces/${workspace.id}/objectives`,
         body: { title: 'Another objective' }
       },
       {
         method: 'patch',
-        path: `/api/learning-workspaces/${workspaceId}/objectives/${objectiveId}`,
+        path: `/api/learning-workspaces/${workspace.id}/objectives/${objectiveId}`,
         body: { status: 'completed' }
       },
       {
         method: 'delete',
-        path: `/api/learning-workspaces/${workspaceId}/objectives/${objectiveId}`
+        path: `/api/learning-workspaces/${workspace.id}/objectives/${objectiveId}`
       },
       {
         method: 'post',
-        path: `/api/learning-workspaces/${workspaceId}/milestones`,
+        path: `/api/learning-workspaces/${workspace.id}/milestones`,
         body: { title: 'Another milestone' }
       },
       {
         method: 'patch',
-        path: `/api/learning-workspaces/${workspaceId}/milestones/${milestoneId}`,
+        path: `/api/learning-workspaces/${workspace.id}/milestones/${milestoneId}`,
         body: { completed: true }
       },
       {
         method: 'delete',
-        path: `/api/learning-workspaces/${workspaceId}/milestones/${milestoneId}`
+        path: `/api/learning-workspaces/${workspace.id}/milestones/${milestoneId}`
       },
       {
         method: 'patch',
-        path: `/api/learning-workspaces/${workspaceId}/milestones/reorder`,
+        path: `/api/learning-workspaces/${workspace.id}/milestones/reorder`,
         body: { milestoneIds: [milestoneId] }
       }
     ]
