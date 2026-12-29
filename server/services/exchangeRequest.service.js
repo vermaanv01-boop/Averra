@@ -258,6 +258,7 @@ const transition = async (userId, requestId, action) => {
 
     if (action === 'accept') {
       await messagingService.ensureConversationForRequest(requestId, session)
+      await learningWorkspaceService.ensureWorkspaceForRequest(requestId, session)
     }
 
     const notification = transitionNotifications[action]
