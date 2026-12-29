@@ -107,6 +107,9 @@ const AUDIT_ACTIONS = [
 ]
 const AUDIT_TARGET_TYPES = ['Admin', 'User', 'Review', 'ReviewReport']
 
+const LEARNING_OBJECTIVE_STATUSES = ['not_started', 'in_progress', 'completed']
+const WORKSPACE_READABLE_EXCHANGE_STATUSES = ['accepted', 'completed']
+
 module.exports = {
   SKILL_TYPES,
   SKILL_CATEGORIES,
