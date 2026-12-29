@@ -679,11 +679,11 @@ describe('Exchange states and validation boundaries', () => {
       .get(`/api/learning-workspaces/exchange/${exchange.id}`)
       .set(auth(sender.token))
     assert.equal(workspaceResponse.status, 200, JSON.stringify(workspaceResponse.body))
-    const workspace = workspaceResponse.body.data.workspace
-    assert.equal(workspace.exchangeRequest.status, 'completed')
-    assert.equal(workspace.objectives.length, 1)
-    assert.equal(workspace.milestones.length, 1)
-    assert.equal(workspace.progress.percent, 100)
+    const completedWorkspace = workspaceResponse.body.data.workspace
+    assert.equal(completedWorkspace.exchangeRequest.status, 'completed')
+    assert.equal(completedWorkspace.objectives.length, 1)
+    assert.equal(completedWorkspace.milestones.length, 1)
+    assert.equal(completedWorkspace.progress.percent, 100)
 
     const blocked = [
       {
