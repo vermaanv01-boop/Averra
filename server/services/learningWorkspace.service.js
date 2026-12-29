@@ -250,20 +250,6 @@ const getForExchange = async (userId, exchangeRequestId) => {
   return getByIdForUser(userId, workspace._id)
 }
 
-const createForExchange = async (userId, exchangeRequestId) => {
-  const request = await ExchangeRequest.findById(exchangeRequestId).lean()
-
-  if (!request) {
-    throw new AppError('Exchange request not found', 404)
-  }
-
-  assertExchangeParticipants(request, userId)
-
-  await ensureWorkspaceForRequest(exchangeRequestId)
-  const workspace = await LearningWorkspace.findOne({ exchangeRequest: request._id }).select('_id')
-  return getByIdForUser(userId, workspace._id)
-}
-
 const listForUser = async (userId, { page, limit }) => {
   const filter = { participants: userId }
   const [workspaces, total] = await Promise.all([
