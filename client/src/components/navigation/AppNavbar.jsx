@@ -121,6 +121,9 @@ export default function AppNavbar() {
             <NavLink to="/app/workspaces" className={({ isActive }) => cn(navClass({ isActive }), 'rounded-lg px-3 py-2.5')}>
               Workspaces
             </NavLink>
+            <NavLink to="/app/analytics" className={({ isActive }) => cn(navClass({ isActive }), 'rounded-lg px-3 py-2.5')}>
+              Analytics
+            </NavLink>
             <NavLink to="/app/messages" className={({ isActive }) => cn(navClass({ isActive }), 'rounded-lg px-3 py-2.5')}>
               Messages
             </NavLink>
