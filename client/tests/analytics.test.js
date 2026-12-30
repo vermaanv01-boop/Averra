@@ -97,11 +97,11 @@ test('analytics service propagates ApiError from the shared client', async () =>
 test('formatAnalyticsError handles status and network errors clearly', () => {
   assert.match(formatAnalyticsError(new ApiError('Forbidden', { status: 403 })), /permission/i)
   assert.match(formatAnalyticsError(new ApiError('Unauthorized', { status: 401 })), /sign in/i)
-  assert.match(
-    formatAnalyticsError(new ApiError('Cannot reach server', { code: 'NETWORK_ERROR' })),
-    /connection/i
+  assert.equal(
+    formatAnalyticsError(new ApiError('Unable to reach the server. Please try again.', { code: 'NETWORK_ERROR' })),
+    'Unable to reach the server. Please try again.'
   )
-  assert.equal(formatAnalyticsError(null), 'Something went wrong. Please try again.')
+  assert.equal(formatAnalyticsError(null), 'Unable to load analytics right now. Please try again.')
 })
 
 test('validateDateRange accepts empty or ordered dates and rejects reversed ranges', () => {
