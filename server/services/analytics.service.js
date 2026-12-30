@@ -340,11 +340,6 @@ const getLearningProgress = async (userId, query) => {
   const objectivesByWorkspace = new Map()
   const milestonesByWorkspace = new Map()
 
-  for (const objective of objectives) {
-    const key = idOf(objective._id ? null : null)
-    void key
-  }
-
   for (const workspace of snapshot.workspaces) {
     const workspaceId = idOf(workspace)
     const owned = (workspace.objectives || []).filter(
