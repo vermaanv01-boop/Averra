@@ -80,7 +80,8 @@ const seedSession = ({
   status = 'completed',
   title = 'Practice session'
 }) => {
-  const startAt = new Date(completedAt.getTime() - duration * 60 * 1000)
+  const endAt = completedAt || day('2026-01-20')
+  const startAt = new Date(endAt.getTime() - duration * 60 * 1000)
   return Session.create({
     exchangeRequest: exchangeId,
     proposedBy: participants[0],
@@ -91,11 +92,11 @@ const seedSession = ({
     duration,
     timezone: 'UTC',
     startAt,
-    endAt: completedAt,
+    endAt,
     meetingMethod: 'online',
     meetingLink: 'https://example.test/meet',
     status,
-    completedAt: status === 'completed' ? completedAt : null
+    completedAt: status === 'completed' ? endAt : null
   })
 }
 
