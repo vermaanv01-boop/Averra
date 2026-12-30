@@ -17,7 +17,8 @@
     "preview": "npm run preview --workspace client"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "playwright": "^1.66.1"
   },
   "engines": {
     "node": ">=20"
