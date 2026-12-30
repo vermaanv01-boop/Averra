@@ -13,6 +13,7 @@ function queryParams(values = {}, keys) {
       if (Number.isFinite(number) && number > 0) clean[key] = number
       return
     }
+    if (key === 'sort' && value !== 'newest' && value !== 'oldest') return
     clean[key] = value
   })
   return clean
