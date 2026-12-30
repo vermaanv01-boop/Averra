@@ -62,6 +62,12 @@ export default function LearningWorkspacePage() {
     setDialogError(null)
   }, [])
 
+  const handleTabChange = (tab) => {
+    setActiveTab(tab)
+    setNotice('')
+    setPageError(null)
+  }
+
   const applyWorkspace = useCallback(
     (data, message) => {
       setWorkspace(data?.workspace || null)
