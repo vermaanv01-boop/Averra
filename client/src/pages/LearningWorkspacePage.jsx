@@ -384,7 +384,7 @@ export default function LearningWorkspacePage() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-2">
-          {renderObjectiveColumn(workspace.participants?.[0] === undefined ? null : workspace.participants.find((person) => person.id === user?.id), true)}
+          {renderObjectiveColumn(self, true)}
           {renderObjectiveColumn(partner, false)}
         </div>
       </section>
