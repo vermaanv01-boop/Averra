@@ -202,13 +202,15 @@ test('teaching rating distinguishes unavailable ratings from actual ratings', ()
   assert.equal(formatTeachingRating(normalizeTeaching(null)).available, false)
   assert.match(formatTeachingRating(normalizeTeaching(null)).caption, /no visible/i)
 
-  const emptyReviews = normalizeTeaching({ teaching: { reviewsReceived: 0, averageTeachingRating: 0 } })
+  const emptyReviews = normalizeTeaching({ reviewsReceived: 0, averageTeachingRating: 0 })
   assert.equal(formatTeachingRating(emptyReviews).available, false)
-  assert.equal(formatTeachingRating(emptyReviews).display, null)
+  assert.equal(formatTeachingRating(emptyReviews).display, 'Unavailable')
   assert.equal(emptyReviews.reviewsReceived, 0)
 
   const rated = normalizeTeaching({
-    teaching: { peopleTaught: 2, reviewsReceived: 3, averageTeachingRating: 4.5 }
+    peopleTaught: 2,
+    reviewsReceived: 3,
+    averageTeachingRating: 4.5
   })
   assert.equal(formatTeachingRating(rated).available, true)
   assert.equal(formatTeachingRating(rated).display, '4.5')
