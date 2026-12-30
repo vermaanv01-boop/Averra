@@ -170,7 +170,24 @@ export default function AppHomePage() {
               <dd className="text-right text-ink-900">{requestDetail.requestedSkill?.name || '—'}</dd>
             </div>
           </dl>
-        ) : (
+        ) : null}
+        {requestDetail && (
+          ['accepted', 'completed'].includes(requestDetail.status) ? (
+            <div className="mt-5 border-t border-ink-100 pt-4">
+              <Link
+                to={`/app/workspaces?exchange=${encodeURIComponent(requestId)}`}
+                className={buttonStyles({ variant: 'subtle', size: 'sm', fullWidth: true })}
+              >
+                Open learning workspace
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          ) : (
+            <p className="mt-4 text-xs text-ink-500">
+              A shared learning workspace opens once this exchange is accepted.
+            </p>
+          )
+        ) : requestError ? null : (
           <p className="text-sm text-ink-600">This exchange request is no longer available.</p>
         )}
       </Modal>
