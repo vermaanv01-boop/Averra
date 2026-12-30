@@ -190,7 +190,6 @@ export default function ResourcesSection({ workspace, access, currentUserId }) {
           value={search}
           placeholder="Search titles or descriptions"
           onChange={(event) => setSearch(event.target.value)}
-          className="[&_div]:relative"
         />
         <Select
           aria-label="Filter resources by type"
