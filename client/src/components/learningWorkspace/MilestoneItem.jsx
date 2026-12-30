@@ -25,7 +25,9 @@ export default function MilestoneItem({
 }) {
   const canEdit = canModifyMilestone(milestone, currentUserId, access)
   const canReorder = Boolean(access?.readable && !access?.readOnly)
-  const isOwn = Boolean(currentUserId && summaryName(milestone.participant) && canEdit)
+  const isOwn = Boolean(
+    currentUserId && entityId(milestone.participant) === String(currentUserId)
+  )
 
   return (
     <li
