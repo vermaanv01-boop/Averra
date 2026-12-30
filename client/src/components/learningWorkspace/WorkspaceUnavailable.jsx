@@ -28,7 +28,6 @@ export default function WorkspaceUnavailable({
           </Link>
         )}
       </div>
-      {!showBackLink && <Button variant="secondary" size="sm">Refresh</Button>}
     </div>
   )
 }
