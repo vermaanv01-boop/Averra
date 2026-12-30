@@ -221,7 +221,7 @@ test('activity normalization handles empty responses, descriptions, links and pa
   const empty = normalizeActivity(null)
   assert.deepEqual(empty.activities, [])
   assert.deepEqual(empty.availableTypes, [])
-  assert.equal(empty.pagination.total, 0)
+  assert.equal(empty.pagination, null)
 
   const raw = {
     activities: [
