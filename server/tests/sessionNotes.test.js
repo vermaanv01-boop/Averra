@@ -300,15 +300,27 @@ describe('Learning workspace session notes', () => {
       .send({ content: 'Should fail' })
     assert.equal(wrongWorkspaceSession.status, 400, JSON.stringify(wrongWorkspaceSession.body))
 
-    const mismatchedNote = await request(app)
+    const unrelatedSessionNote = await request(app)
       .get(notesUrl(first.workspace.id, sessionB.id, noteId))
       .set(auth(first.sender.token))
-    assert.equal(mismatchedNote.status, 404)
+    assert.equal(unrelatedSessionNote.status, 400)
 
     const mismatchedFilter = await request(app)
       .get(`/api/learning-workspaces/${first.workspace.id}/notes?sessionId=${sessionB.id}`)
       .set(auth(first.sender.token))
     assert.equal(mismatchedFilter.status, 400)
+
+    const cancelA = await request(app)
+      .patch(`/api/sessions/${sessionA.id}/cancel`)
+      .set(auth(first.sender.token))
+      .send({ reason: 'Rescheduling' })
+    assert.equal(cancelA.status, 200, JSON.stringify(cancelA.body))
+
+    const sessionC = await createSession(first)
+    const noteFromOtherSession = await request(app)
+      .get(notesUrl(first.workspace.id, sessionC.id, noteId))
+      .set(auth(first.sender.token))
+    assert.equal(noteFromOtherSession.status, 404)
 
     const outsiderCreate = await request(app)
       .post(notesUrl(second.workspace.id, sessionB.id))
