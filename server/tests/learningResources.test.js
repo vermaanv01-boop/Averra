@@ -244,7 +244,7 @@ describe('Learning workspace shared resources', () => {
       const response = await request(app).post(base).set(auth(sender.token)).send(payload)
       assert.equal(response.status, 400, `${payload.title}: ${JSON.stringify(response.body)}`)
       assert.equal(response.body.success, false)
-      assert.ok(Array.isArray(response.body.data) || Array.isArray(response.body.details) || response.body.message)
+      assert.ok(response.body.details || response.body.message)
     }
 
     const validHttps = await request(app)
