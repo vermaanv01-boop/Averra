@@ -49,6 +49,8 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route path="app" element={<AppHomePage />} />
             <Route path="app/discovery" element={<DiscoveryPage />} />
+            <Route path="app/workspaces" element={<LearningWorkspacesPage />} />
+            <Route path="app/workspaces/:id" element={<LearningWorkspacePage />} />
             <Route path="app/messages" element={<MessagesPage />} />
             <Route path="app/notifications" element={<NotificationsPage />} />
             <Route path="app/profile" element={<ProfilePage />} />
