@@ -49,6 +49,7 @@ export default function LearningWorkspacePage() {
   const [milestoneDialog, setMilestoneDialog] = useState(null)
   const [confirmDialog, setConfirmDialog] = useState(null)
   const [dragState, setDragState] = useState({ sourceId: null, targetId: null })
+  const [activeTab, setActiveTab] = useState('overview')
 
   const workspace = query.workspace
   const access = workspaceAccess(workspace, user?.id)
