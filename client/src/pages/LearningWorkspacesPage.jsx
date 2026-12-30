@@ -82,8 +82,13 @@ export default function LearningWorkspacesPage() {
 
       {exchangeId && lookupError && (
         <WorkspaceUnavailable
-          title={lookupError.title}
-          description={lookupError.message}
+          title={lookupError.status === 404 ? workspaceAccess(null, user?.id).title : lookupError.title}
+          description={
+            lookupError.status === 404
+              ? workspaceAccess(null, user?.id).description
+              : lookupError.message
+          }
+          error={lookupError.status === 404 ? lookupError : null}
           action={
             <Button variant="secondary" size="sm" onClick={clearExchangeParam}>
               View all workspaces
