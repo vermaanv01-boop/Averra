@@ -454,9 +454,9 @@ const getActivity = async (userId, query) => {
   events.sort((a, b) => {
     const diff = new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
     if (diff !== 0) return query.sort === 'oldest' ? diff : -diff
-    return query.sort === 'oldest'
-      ? a.id.localeCompare(b.id)
-      : b.id.localeCompare(a.id)
+    const aId = `${a.type}:${idOf(a.entity?.id)}`
+    const bId = `${b.type}:${idOf(b.entity?.id)}`
+    return query.sort === 'oldest' ? aId.localeCompare(bId) : bId.localeCompare(aId)
   })
 
   const skip = (query.page - 1) * query.limit
