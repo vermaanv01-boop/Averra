@@ -80,6 +80,9 @@ export default function AppHomePage() {
             <Link to="/app/sessions" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
               View sessions
             </Link>
+            <Link to="/app/workspaces" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+              Workspaces
+            </Link>
             <Link to="/app/skills" className={buttonStyles({ size: 'sm' })}>
               Manage skills
             </Link>
