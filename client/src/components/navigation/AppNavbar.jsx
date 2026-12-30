@@ -46,6 +46,9 @@ export default function AppNavbar() {
             <NavLink to="/app/workspaces" className={navClass}>
               Workspaces
             </NavLink>
+            <NavLink to="/app/analytics" className={navClass}>
+              Analytics
+            </NavLink>
             <NavLink to="/app/messages" className={navClass}>
               Messages
             </NavLink>
