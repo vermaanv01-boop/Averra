@@ -199,14 +199,16 @@ export default function LearningWorkspacePage() {
   }
 
   if (query.error || !workspace || access.state === 'unavailable') {
+    const missing = queryErrorInfo?.status === 404 || !workspace
+    const copy = missing ? workspaceAccess(null, user?.id) : null
     const info = queryErrorInfo || {
       title: access.title,
       message: access.description
     }
     return (
       <WorkspaceUnavailable
-        title={info.title}
-        description={queryErrorInfo ? queryErrorInfo.message : access.description}
+        title={copy ? copy.title : info.title}
+        description={copy ? copy.description : info.message}
         error={queryErrorInfo?.status === 404 ? queryErrorInfo : null}
         action={
           <div className="flex flex-wrap justify-center gap-3">
