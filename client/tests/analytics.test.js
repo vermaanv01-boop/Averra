@@ -79,7 +79,7 @@ test('analytics service coerces invalid pagination values and omits empty params
   await service.getActivity({ from: undefined, type: '', sort: 'bogus', page: 'abc', limit: 999 })
 
   assert.deepEqual(calls[0].config, { params: {} })
-  assert.deepEqual(calls[1].config, { params: {} })
+  assert.deepEqual(calls[1].config, { params: { limit: 50 } })
 })
 
 test('analytics service propagates ApiError from the shared client', async () => {
