@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUp, CalendarDays, GripVertical, Pencil, Trash2 } from '
 import Badge from '../ui/Badge.jsx'
 import ParticipantChip from './ParticipantChip.jsx'
 import { cn } from '../../utils/cn.js'
-import { canModifyMilestone, summaryName } from '../../utils/learningWorkspace.js'
+import { canModifyMilestone, entityId } from '../../utils/learningWorkspace.js'
 import { formatTargetDate } from './ObjectiveCard.jsx'
 
 export default function MilestoneItem({
