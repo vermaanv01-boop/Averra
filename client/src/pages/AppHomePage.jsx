@@ -148,46 +148,46 @@ export default function AppHomePage() {
             {requestError.message || 'This exchange request is no longer accessible.'}
           </Alert>
         ) : requestDetail ? (
-          <dl className="divide-y divide-ink-100 text-sm">
-            <div className="flex justify-between gap-4 py-2.5">
-              <dt className="text-ink-500">Status</dt>
-              <dd className="text-right text-ink-900">{requestDetail.status || '—'}</dd>
-            </div>
-            <div className="flex justify-between gap-4 py-2.5">
-              <dt className="text-ink-500">From</dt>
-              <dd className="text-right text-ink-900">{requestDetail.sender?.name || '—'}</dd>
-            </div>
-            <div className="flex justify-between gap-4 py-2.5">
-              <dt className="text-ink-500">To</dt>
-              <dd className="text-right text-ink-900">{requestDetail.recipient?.name || '—'}</dd>
-            </div>
-            <div className="flex justify-between gap-4 py-2.5">
-              <dt className="text-ink-500">Offered skill</dt>
-              <dd className="text-right text-ink-900">{requestDetail.offeredSkill?.name || '—'}</dd>
-            </div>
-            <div className="flex justify-between gap-4 py-2.5">
-              <dt className="text-ink-500">Requested skill</dt>
-              <dd className="text-right text-ink-900">{requestDetail.requestedSkill?.name || '—'}</dd>
-            </div>
-          </dl>
-        ) : null}
-        {requestDetail && (
-          ['accepted', 'completed'].includes(requestDetail.status) ? (
-            <div className="mt-5 border-t border-ink-100 pt-4">
-              <Link
-                to={`/app/workspaces?exchange=${encodeURIComponent(requestId)}`}
-                className={buttonStyles({ variant: 'subtle', size: 'sm', fullWidth: true })}
-              >
-                Open learning workspace
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          ) : (
-            <p className="mt-4 text-xs text-ink-500">
-              A shared learning workspace opens once this exchange is accepted.
-            </p>
-          )
-        ) : requestError ? null : (
+          <div className="space-y-5">
+            <dl className="divide-y divide-ink-100 text-sm">
+              <div className="flex justify-between gap-4 py-2.5">
+                <dt className="text-ink-500">Status</dt>
+                <dd className="text-right text-ink-900">{requestDetail.status || '—'}</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-2.5">
+                <dt className="text-ink-500">From</dt>
+                <dd className="text-right text-ink-900">{requestDetail.sender?.name || '—'}</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-2.5">
+                <dt className="text-ink-500">To</dt>
+                <dd className="text-right text-ink-900">{requestDetail.recipient?.name || '—'}</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-2.5">
+                <dt className="text-ink-500">Offered skill</dt>
+                <dd className="text-right text-ink-900">{requestDetail.offeredSkill?.name || '—'}</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-2.5">
+                <dt className="text-ink-500">Requested skill</dt>
+                <dd className="text-right text-ink-900">{requestDetail.requestedSkill?.name || '—'}</dd>
+              </div>
+            </dl>
+            {['accepted', 'completed'].includes(requestDetail.status) ? (
+              <div className="border-t border-ink-100 pt-4">
+                <Link
+                  to={`/app/workspaces?exchange=${encodeURIComponent(requestId)}`}
+                  className={buttonStyles({ variant: 'subtle', size: 'sm', fullWidth: true })}
+                >
+                  Open learning workspace
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            ) : (
+              <p className="border-t border-ink-100 pt-4 text-xs text-ink-500">
+                A shared learning workspace opens once this exchange is accepted.
+              </p>
+            )}
+          </div>
+        ) : (
           <p className="text-sm text-ink-600">This exchange request is no longer available.</p>
         )}
       </Modal>
