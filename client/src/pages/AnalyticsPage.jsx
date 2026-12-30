@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { BarChart3, CalendarDays, RefreshCw, Sparkles } from 'lucide-react'
+import { CalendarDays, RefreshCw, Sparkles } from 'lucide-react'
 import ActivityTimeline from '../components/analytics/ActivityTimeline.jsx'
 import AnalyticsOverview from '../components/analytics/AnalyticsOverview.jsx'
 import MonthlyActivityChart from '../components/analytics/MonthlyActivityChart.jsx'
