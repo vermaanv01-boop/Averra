@@ -109,6 +109,27 @@ const AUDIT_TARGET_TYPES = ['Admin', 'User', 'Review', 'ReviewReport']
 
 const LEARNING_OBJECTIVE_STATUSES = ['not_started', 'in_progress', 'completed']
 const WORKSPACE_READABLE_EXCHANGE_STATUSES = ['accepted', 'completed']
+const LEARNING_RESOURCE_TYPES = [
+  'link',
+  'document',
+  'video',
+  'repository',
+  'article',
+  'other'
+]
+const LEARNING_RESOURCE_URL_REQUIRED_TYPES = [
+  'link',
+  'document',
+  'video',
+  'repository',
+  'article'
+]
+const SESSION_NOTE_WRITABLE_STATUSES = [
+  'pending',
+  'confirmed',
+  'reschedule_requested',
+  'completed'
+]
 
 module.exports = {
   SKILL_TYPES,
