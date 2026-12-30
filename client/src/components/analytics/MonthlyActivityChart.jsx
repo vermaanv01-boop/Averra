@@ -1,4 +1,4 @@
-import { BarChart3, RefreshCw } from 'lucide-react'
+import { RefreshCw } from 'lucide-react'
 import Alert from '../ui/Alert.jsx'
 import Button from '../ui/Button.jsx'
 import EmptyState from '../ui/EmptyState.jsx'
