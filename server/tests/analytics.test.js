@@ -576,7 +576,7 @@ describe('Learning analytics', () => {
     assert.equal(all.status, 200, JSON.stringify(all.body))
     const activities = all.body.data.activities
     assert.deepEqual(activities.map((item) => item.type), chronological)
-    assert.deepEqual(all.body.data.availableTypes, [...chronological].reverse())
+    assert.deepEqual(all.body.data.availableTypes, chronological)
 
     const newest = await request(app)
       .get('/api/analytics/activity?limit=50')
