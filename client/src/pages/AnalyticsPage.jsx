@@ -8,7 +8,7 @@ import TeachingContributions from '../components/analytics/TeachingContributions
 import PageHeader from '../components/common/PageHeader.jsx'
 import Alert from '../components/ui/Alert.jsx'
 import Button from '../components/ui/Button.jsx'
-import Card from '../components/ui/Card.jsx'
+import { Card } from '../components/ui/Card.jsx'
 import Input from '../components/ui/Input.jsx'
 import Spinner from '../components/ui/Spinner.jsx'
 import useAnalyticsRequest from '../hooks/useAnalyticsRequest.js'
