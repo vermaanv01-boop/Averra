@@ -7,7 +7,7 @@ export default function WorkspaceUnavailable({
   title = 'Workspace unavailable',
   description = 'This learning workspace is not accessible right now.',
   error,
-  showBackLink = true
+  action
 }) {
   return (
     <div className="animate-rise space-y-6">
@@ -22,8 +22,13 @@ export default function WorkspaceUnavailable({
             {error.message}
           </Alert>
         )}
-        {showBackLink && (
-          <Link to="/app/workspaces" className={buttonStyles({ variant: 'secondary', size: 'sm', className: 'mt-6' })}>
+        {action !== undefined ? (
+          action && <div className="mt-6">{action}</div>
+        ) : (
+          <Link
+            to="/app/workspaces"
+            className={buttonStyles({ variant: 'secondary', size: 'sm', className: 'mt-6' })}
+          >
             Back to workspaces
           </Link>
         )}
