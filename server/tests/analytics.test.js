@@ -616,7 +616,7 @@ describe('Learning analytics', () => {
     assert.equal(typed.body.data.activities[0].type, 'session_completed')
 
     const ranged = await request(app)
-      .get('/api/analytics/activity?from=2026-02-01&to=2026-02-28&limit=50')
+      .get('/api/analytics/activity?from=2026-02-01&to=2026-02-28&limit=50&sort=oldest')
       .set(auth(me.token))
     assert.equal(ranged.status, 200, JSON.stringify(ranged.body))
     assert.deepEqual(
