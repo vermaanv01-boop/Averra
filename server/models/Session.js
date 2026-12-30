@@ -195,6 +195,7 @@ const sessionSchema = new Schema(
 sessionSchema.index({ participants: 1, startAt: 1 })
 sessionSchema.index({ exchangeRequest: 1, status: 1 })
 sessionSchema.index({ status: 1, startAt: 1 })
+sessionSchema.index({ participants: 1, status: 1, completedAt: -1 })
 sessionSchema.index(
   { exchangeRequest: 1 },
   {
