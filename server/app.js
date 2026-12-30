@@ -16,6 +16,7 @@ const messageRoutes = require('./routes/message.routes')
 const notificationRoutes = require('./routes/notification.routes')
 const reviewRoutes = require('./routes/review.routes')
 const learningWorkspaceRoutes = require('./routes/learningWorkspace.routes')
+const analyticsRoutes = require('./routes/analytics.routes')
 const adminRoutes = require('./routes/admin.routes')
 const { notFound, errorHandler } = require('./middleware/errorHandler')
 
