@@ -16,6 +16,19 @@ const {
   listWorkspacesSchema
 } = require('../validators/learningWorkspace.validator')
 const {
+  createResourceSchema,
+  updateResourceSchema,
+  listResourcesSchema,
+  resourceParamSchema
+} = require('../validators/learningResource.validator')
+const {
+  createNoteSchema,
+  updateNoteSchema,
+  listNotesSchema,
+  sessionNotesParamSchema,
+  noteParamSchema
+} = require('../validators/sessionNote.validator')
+const {
   initialize,
   getByExchange,
   list,
