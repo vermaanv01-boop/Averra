@@ -54,6 +54,7 @@ app.use('/api/messages', messageRoutes)
 app.use('/api/notifications', notificationRoutes)
 app.use('/api/reviews', reviewRoutes)
 app.use('/api/learning-workspaces', learningWorkspaceRoutes)
+app.use('/api/analytics', analyticsRoutes)
 app.use('/api/admin', sensitiveLimiter, adminRoutes)
 
 app.use(notFound)
