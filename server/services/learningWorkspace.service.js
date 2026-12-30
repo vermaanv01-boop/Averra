@@ -469,6 +469,7 @@ const reorderMilestones = async (userId, workspaceId, milestoneIds) => {
 module.exports = {
   idOf,
   toUserSummary,
+  buildProgress,
   getAuthorizedWorkspace,
   loadMutableWorkspace,
   ensureWorkspaceForRequest,
