@@ -104,6 +104,15 @@ export default function SessionDetails({ open, session, loading, error, currentU
                 <DetailRow label="Requested skill">{exchange.requestedSkill?.name}</DetailRow>
                 <DetailRow label="Exchange created">{formatUtc(exchange.createdAt)}</DetailRow>
               </dl>
+              {['accepted', 'completed'].includes(exchange.status) && exchange.id && (
+                <Link
+                  to={`/app/workspaces?exchange=${encodeURIComponent(exchange.id)}`}
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-lavender-700 transition-colors hover:text-lavender-600"
+                >
+                  Open learning workspace
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
             </section>
           )}
 
