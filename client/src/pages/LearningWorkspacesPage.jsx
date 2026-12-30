@@ -15,7 +15,7 @@ import useDiscoveryRequest from '../hooks/useDiscoveryRequest.js'
 import { useExchangeWorkspaceLookup } from '../hooks/useLearningWorkspace.js'
 import { learningWorkspaceService } from '../services/index.js'
 import { buttonStyles } from '../components/ui/Button.jsx'
-import { formatWorkspaceError } from '../utils/learningWorkspace.js'
+import { formatWorkspaceError, workspaceAccess } from '../utils/learningWorkspace.js'
 
 function fetchWorkspaces(params) {
   return learningWorkspaceService.list(params).then((data) => ({
