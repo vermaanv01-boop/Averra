@@ -54,6 +54,7 @@ const learningResourceSchema = new Schema(
 learningResourceSchema.index({ workspace: 1, createdAt: -1, _id: -1 })
 learningResourceSchema.index({ workspace: 1, type: 1, createdAt: -1 })
 learningResourceSchema.index({ workspace: 1, author: 1 })
+learningResourceSchema.index({ author: 1, createdAt: -1 })
 
 const removeVersion = (document, returnedObject) => {
   returnedObject.id = returnedObject._id.toString()
