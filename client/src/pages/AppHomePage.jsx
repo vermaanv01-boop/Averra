@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { CircleCheck } from 'lucide-react'
+import { ArrowRight, CircleCheck } from 'lucide-react'
 import PageHeader from '../components/common/PageHeader.jsx'
 import { buttonStyles } from '../components/ui/Button.jsx'
 import {
