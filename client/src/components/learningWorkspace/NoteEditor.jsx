@@ -60,7 +60,7 @@ export default function NoteEditor({
               Cancel
             </Button>
             <Button type="submit" form="session-note-form" loading={submitting}>
-              {mode === 'edit' ? 'Save note' : 'Save note'}
+              Save note
             </Button>
           </div>
         </div>
