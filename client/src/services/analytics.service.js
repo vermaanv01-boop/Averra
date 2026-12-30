@@ -10,7 +10,9 @@ function queryParams(values = {}, keys) {
     if (value === undefined || value === null || value === '') return
     if (key === 'page' || key === 'limit') {
       const number = Number(value)
-      if (Number.isFinite(number) && number > 0) clean[key] = number
+      if (Number.isFinite(number) && number > 0) {
+        clean[key] = key === 'limit' ? Math.min(50, Math.floor(number)) : Math.floor(number)
+      }
       return
     }
     if (key === 'sort' && value !== 'newest' && value !== 'oldest') return
