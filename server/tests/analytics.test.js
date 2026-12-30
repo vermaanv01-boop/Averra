@@ -569,25 +569,20 @@ describe('Learning analytics', () => {
       createdAt: day('2026-02-16')
     })
 
+    const chronological = ['exchange_accepted', 'workspace_created', 'objective_completed', 'milestone_completed', 'session_completed', 'resource_shared', 'session_note_created', 'exchange_completed']
     const all = await request(app)
-      .get('/api/analytics/activity?limit=50')
+      .get('/api/analytics/activity?limit=50&sort=oldest')
       .set(auth(me.token))
     assert.equal(all.status, 200, JSON.stringify(all.body))
     const activities = all.body.data.activities
-    assert.deepEqual(
-      activities.map((item) => item.type),
-      [
-        'exchange_accepted',
-        'workspace_created',
-        'objective_completed',
-        'milestone_completed',
-        'session_completed',
-        'resource_shared',
-        'session_note_created',
-        'exchange_completed'
-      ]
-    )
-    assert.deepEqual(all.body.data.availableTypes, activities.map((item) => item.type))
+    assert.deepEqual(activities.map((item) => item.type), chronological)
+    assert.deepEqual(all.body.data.availableTypes, [...chronological].reverse())
+
+    const newest = await request(app)
+      .get('/api/analytics/activity?limit=50')
+      .set(auth(me.token))
+    assert.equal(newest.status, 200, JSON.stringify(newest.body))
+    assert.deepEqual(newest.body.data.activities.map((item) => item.type), [...chronological].reverse())
     assert.equal(all.body.data.pagination.total, 8)
 
     for (const event of activities) {
