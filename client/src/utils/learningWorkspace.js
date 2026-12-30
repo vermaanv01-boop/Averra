@@ -160,6 +160,10 @@ export function objectiveStatusTone(status) {
   return 'neutral'
 }
 
+export function objectiveStatusLabel(status) {
+  return OBJECTIVE_STATUS_LABELS[status] || formatLabel(status) || 'Not started'
+}
+
 export function isObjectiveOwner(objective, currentUserId) {
   return Boolean(objective && currentUserId && entityId(objective.owner) === String(currentUserId))
 }
