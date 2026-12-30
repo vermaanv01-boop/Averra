@@ -372,7 +372,7 @@ test('progress visualization uses backend-calculated percentages without inventi
   })
   assert.equal(exchangeStatusLabel('accepted'), 'Accepted')
   assert.equal(exchangeStatusTone('completed'), 'lavender')
-  assert.equal(objectiveStatusLabel('in_progress'), 'In Progress')
+  assert.equal(objectiveStatusLabel('in_progress'), 'In progress')
   assert.equal(objectiveStatusTone('completed'), 'success')
 })
 
