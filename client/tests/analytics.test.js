@@ -164,7 +164,7 @@ test('progress visualization builders use backend percentages without recalculat
       pagination: { page: 1, limit: 10, total: 1, totalPages: 1 }
     }
   }
-  const progress = normalizeProgress(raw)
+  const progress = normalizeProgress(raw.progress)
   const indicators = buildProgressIndicators(progress)
   assert.deepEqual(
     indicators.map((indicator) => indicator.percent),
