@@ -368,109 +368,209 @@ export default function LearningWorkspacePage() {
         </CardContent>
       </Card>
 
-      <WorkspaceProgress workspace={workspace} />
+      <WorkspaceTabs
+        active={activeTab}
+        onChange={handleTabChange}
+        counts={{
+          objectives: objectives.length,
+          roadmap: milestones.length
+        }}
+      />
 
-      <section className="space-y-4" aria-label="Learning objectives">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="flex items-center gap-2 text-2xl text-ink-900">
-              <BookOpen className="h-5 w-5 text-lavender-600" aria-hidden="true" />
-              Learning objectives
-            </h2>
-            <p className="mt-1 text-sm text-ink-600">
-              Each participant sets and maintains their own objectives.
-            </p>
-          </div>
-          {canManage && (
-            <Button
-              size="sm"
-              onClick={() => {
-                clearMessages()
-                setObjectiveDialog({ mode: 'create', objective: null })
-              }}
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              Add objective
-            </Button>
-          )}
-        </div>
+      <div
+        id="workspace-panel-overview"
+        role="tabpanel"
+        aria-labelledby="workspace-tab-overview"
+        tabIndex={0}
+        hidden={activeTab !== 'overview'}
+        className="space-y-8"
+      >
+        {activeTab === 'overview' && (
+          <>
+            <WorkspaceProgress workspace={workspace} />
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Exchange at a glance</CardTitle>
+              </CardHeader>
+              <CardContent className="grid gap-5 sm:grid-cols-3">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-500">
+                    Objectives
+                  </p>
+                  <p className="mt-1 text-2xl font-semibold text-ink-900">{objectives.length}</p>
+                </div>
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-500">
+                    Milestones complete
+                  </p>
+                  <p className="mt-1 text-2xl font-semibold text-ink-900">
+                    {milestones.filter((milestone) => milestone.completed).length} / {milestones.length}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-500">
+                    Participants
+                  </p>
+                  <p className="mt-1 text-2xl font-semibold text-ink-900">
+                    {(workspace.participants || []).length}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </>
+        )}
+      </div>
 
-        <div className="grid gap-5 lg:grid-cols-2">
-          {renderObjectiveColumn(self, true)}
-          {renderObjectiveColumn(partner, false)}
-        </div>
-      </section>
+      <div
+        id="workspace-panel-objectives"
+        role="tabpanel"
+        aria-labelledby="workspace-tab-objectives"
+        tabIndex={0}
+        hidden={activeTab !== 'objectives'}
+        className="space-y-4"
+      >
+        {activeTab === 'objectives' && (
+          <>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="flex items-center gap-2 text-2xl text-ink-900">
+                  <BookOpen className="h-5 w-5 text-lavender-600" aria-hidden="true" />
+                  Learning objectives
+                </h2>
+                <p className="mt-1 text-sm text-ink-600">
+                  Each participant sets and maintains their own objectives.
+                </p>
+              </div>
+              {canManage && (
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    clearMessages()
+                    setObjectiveDialog({ mode: 'create', objective: null })
+                  }}
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  Add objective
+                </Button>
+              )}
+            </div>
 
-      <section className="space-y-4" aria-label="Learning roadmap">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="flex items-center gap-2 text-2xl text-ink-900">
-              <Flag className="h-5 w-5 text-emerald-600" aria-hidden="true" />
-              Learning roadmap
-            </h2>
-            <p className="mt-1 text-sm text-ink-600">
-              Ordered milestones assigned to either participant.{' '}
-              {canManage ? 'Drag a step or use its arrow controls to reorder.' : ''}
-            </p>
-          </div>
-          {canManage && (
-            <Button
-              size="sm"
-              onClick={() => {
-                clearMessages()
-                setMilestoneDialog({ mode: 'create', milestone: null })
-              }}
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              Add milestone
-            </Button>
-          )}
-        </div>
+            <div className="grid gap-5 lg:grid-cols-2">
+              {renderObjectiveColumn(self, true)}
+              {renderObjectiveColumn(partner, false)}
+            </div>
+          </>
+        )}
+      </div>
 
-        <Card>
-          <CardHeader className="flex items-center justify-between gap-3">
-            <CardTitle className="text-base">Ordered milestones</CardTitle>
-            <span className="text-xs text-ink-500">{milestones.length} steps</span>
-          </CardHeader>
-          <CardContent>
-            {milestones.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-ink-200 bg-ivory-50/60 px-4 py-10 text-center text-sm text-ink-500">
-                No milestones on the roadmap yet. Add the first step to give your exchange a path.
-              </p>
-            ) : (
-              <ol className="space-y-3">
-                {milestones.map((milestone, index) => (
-                  <MilestoneItem
-                    key={milestone.id}
-                    milestone={milestone}
-                    index={index}
-                    total={milestones.length}
-                    currentUserId={user?.id}
-                    access={access}
-                    busy={actions.busy}
-                    isDragging={dragState.sourceId === milestone.id}
-                    isDropTarget={dragState.targetId === milestone.id && dragState.sourceId !== milestone.id}
-                    onDragStart={handleDragStart}
-                    onDragOver={handleDragOver}
-                    onDrop={handleDrop}
-                    onDragEnd={() => setDragState({ sourceId: null, targetId: null })}
-                    onToggleComplete={handleToggleMilestone}
-                    onMove={handleMove}
-                    onEdit={(item) => {
-                      clearMessages()
-                      setMilestoneDialog({ mode: 'edit', milestone: item })
-                    }}
-                    onDelete={(item) => {
-                      clearMessages()
-                      setConfirmDialog({ kind: 'milestone', item })
-                    }}
-                  />
-                ))}
-              </ol>
-            )}
-          </CardContent>
-        </Card>
-      </section>
+      <div
+        id="workspace-panel-roadmap"
+        role="tabpanel"
+        aria-labelledby="workspace-tab-roadmap"
+        tabIndex={0}
+        hidden={activeTab !== 'roadmap'}
+        className="space-y-4"
+      >
+        {activeTab === 'roadmap' && (
+          <>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="flex items-center gap-2 text-2xl text-ink-900">
+                  <Flag className="h-5 w-5 text-emerald-600" aria-hidden="true" />
+                  Learning roadmap
+                </h2>
+                <p className="mt-1 text-sm text-ink-600">
+                  Ordered milestones assigned to either participant.{' '}
+                  {canManage ? 'Drag a step or use its arrow controls to reorder.' : ''}
+                </p>
+              </div>
+              {canManage && (
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    clearMessages()
+                    setMilestoneDialog({ mode: 'create', milestone: null })
+                  }}
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  Add milestone
+                </Button>
+              )}
+            </div>
+
+            <Card>
+              <CardHeader className="flex items-center justify-between gap-3">
+                <CardTitle className="text-base">Ordered milestones</CardTitle>
+                <span className="text-xs text-ink-500">{milestones.length} steps</span>
+              </CardHeader>
+              <CardContent>
+                {milestones.length === 0 ? (
+                  <p className="rounded-xl border border-dashed border-ink-200 bg-ivory-50/60 px-4 py-10 text-center text-sm text-ink-500">
+                    No milestones on the roadmap yet. Add the first step to give your exchange a path.
+                  </p>
+                ) : (
+                  <ol className="space-y-3">
+                    {milestones.map((milestone, index) => (
+                      <MilestoneItem
+                        key={milestone.id}
+                        milestone={milestone}
+                        index={index}
+                        total={milestones.length}
+                        currentUserId={user?.id}
+                        access={access}
+                        busy={actions.busy}
+                        isDragging={dragState.sourceId === milestone.id}
+                        isDropTarget={
+                          dragState.targetId === milestone.id &&
+                          dragState.sourceId !== milestone.id
+                        }
+                        onDragStart={handleDragStart}
+                        onDragOver={handleDragOver}
+                        onDrop={handleDrop}
+                        onDragEnd={() => setDragState({ sourceId: null, targetId: null })}
+                        onToggleComplete={handleToggleMilestone}
+                        onMove={handleMove}
+                        onEdit={(item) => {
+                          clearMessages()
+                          setMilestoneDialog({ mode: 'edit', milestone: item })
+                        }}
+                        onDelete={(item) => {
+                          clearMessages()
+                          setConfirmDialog({ kind: 'milestone', item })
+                        }}
+                      />
+                    ))}
+                  </ol>
+                )}
+              </CardContent>
+            </Card>
+          </>
+        )}
+      </div>
+
+      <div
+        id="workspace-panel-resources"
+        role="tabpanel"
+        aria-labelledby="workspace-tab-resources"
+        tabIndex={0}
+        hidden={activeTab !== 'resources'}
+      >
+        {activeTab === 'resources' && (
+          <ResourcesSection workspace={workspace} access={access} currentUserId={user?.id} />
+        )}
+      </div>
+
+      <div
+        id="workspace-panel-notes"
+        role="tabpanel"
+        aria-labelledby="workspace-tab-notes"
+        tabIndex={0}
+        hidden={activeTab !== 'notes'}
+      >
+        {activeTab === 'notes' && (
+          <SessionNotesSection workspace={workspace} access={access} currentUserId={user?.id} />
+        )}
+      </div>
 
       <WorkspaceDetailsDialog
         open={detailsDialog}
