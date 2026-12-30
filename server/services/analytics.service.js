@@ -131,7 +131,6 @@ const countStatus = (exchanges, status) =>
 
 const buildEvents = (snapshot, userId) => {
   const events = []
-  const exchangeById = new Map(snapshot.exchanges.map((item) => [idOf(item), item]))
   const workspaceByExchange = new Map()
   const exchangeByWorkspace = new Map()
 
