@@ -117,22 +117,20 @@ test('normalizeOverview handles empty and populated analytics safely', () => {
   assert.equal(empty.learningSessionMinutes, 0)
 
   const full = normalizeOverview({
-    overview: {
-      skillsLearning: 3,
-      skillsTeaching: 2,
-      acceptedExchanges: 2,
-      completedExchanges: 1,
-      totalAcceptedExchanges: 5,
-      activeWorkspaces: 2,
-      completedObjectives: 6,
-      totalMilestones: 8,
-      completedMilestones: 4,
-      completedSessions: 3,
-      learningSessionMinutes: 90,
-      learningSessionHours: 1.5,
-      resourcesShared: 4,
-      sessionNotesCreated: 2
-    }
+    skillsLearning: 3,
+    skillsTeaching: 2,
+    acceptedExchanges: 2,
+    completedExchanges: 1,
+    totalAcceptedExchanges: 5,
+    activeWorkspaces: 2,
+    completedObjectives: 6,
+    totalMilestones: 8,
+    completedMilestones: 4,
+    completedSessions: 3,
+    learningSessionMinutes: 90,
+    learningSessionHours: 1.5,
+    resourcesShared: 4,
+    sessionNotesCreated: 2
   })
   assert.equal(full.totalAcceptedExchanges, 5)
   assert.deepEqual(formatLearningHours(full.learningSessionHours, full.learningSessionMinutes), {
